@@ -45,6 +45,7 @@ button{font:inherit;color:inherit;border:none;background:none;cursor:pointer}
 .nav::-webkit-scrollbar{display:none}
 .nav a{flex:none;text-decoration:none;color:var(--muted);font-size:14.5px;font-weight:700;padding:7px 12px;border-radius:99px}
 .nav a.on{background:var(--ink);color:var(--paper)}
+.nav a.ext{color:var(--green)}
 @media (max-width:720px){
   .top .wrap{flex-direction:column;align-items:stretch;height:auto;gap:0;padding:10px 0 0}
   .logo{padding:0 20px 6px}
@@ -222,7 +223,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:13px;color
   <a class="logo" href="#home"><b>●</b> 오사카 여행 가이드</a>
   <nav class="nav" id="nav">
     <a href="#home">홈</a><a href="#plan">우리 일정</a><a href="#prep">준비</a><a href="#courses">추천 코스</a><a href="#shopping">쇼핑</a><a href="#coupons">쿠폰</a>
-    <a href="#taxfree">면세</a><a href="#airport">공항</a><a href="#usj">USJ</a>
+    <a href="#taxfree">면세</a><a href="#airport">공항</a><a href="#usj">USJ</a><a href="https://mail.naver.com/" target="_blank" rel="noopener" class="ext">✉️ 메일</a>
   </nav>
 </div></div>
 
@@ -235,7 +236,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:13px;color
       <div class="kicker">OSAKA · 2026.12.21 – 12.25</div>
       <h1>우리의 크리스마스<br>오사카 4박 5일</h1>
       <p class="lead">USJ, 오사카성과 신세카이, 크리스마스 마켓과 일루미네이션까지. 날짜별 동선과 출발 전 할 일을 정리했어요.</p>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;align-items:center"><span class="dday" id="dday"></span><a class="btn red" href="#plan">날짜별 일정 보기</a><a class="btn ghost" href="#prep">준비 체크리스트</a></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;align-items:center"><span class="dday" id="dday"></span><a class="btn red" href="#plan">날짜별 일정 보기</a><a class="btn ghost" href="#prep">준비 체크리스트</a><a class="btn ghost" href="https://mail.naver.com/" target="_blank" rel="noopener">✉️ 네이버 메일</a></div>
       <div class="updated">2026년 11월 기준 · 요금과 혜택은 바뀔 수 있어요</div>
     </div>
     <svg class="hero-art" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -290,7 +291,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:13px;color
       <li>호텔 전화: +81 50-5574-5175</li>
     </ul>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
-      <a class="btn" href="https://www.google.com/maps/search/?api=1&query=HOTEL+LEGALIE+Osaka+Nipponbashi+South" target="_blank" rel="noopener">구글맵 ↗</a>
+      <a class="btn" href="https://www.google.com/maps/search/?api=1&query=HOTEL+LEGALIE+Osaka+Nipponbashi+South" target="_blank" rel="noopener">구글맵 ↗</a><a class="btn ghost" href="https://mail.naver.com/" target="_blank" rel="noopener">✉️ 호텔 메일 보기 (네이버)</a>
     </div>
   </div>
   <div class="chips sticky" id="dayChips" style="margin-top:18px"></div>
