@@ -291,6 +291,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:13px;color
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
       <a class="btn red" href="https://www.jinair.com/mypage/getReservationDetail" target="_blank" rel="noopener">✈️ 진에어 예약 조회 · 체크인</a>
     </div>
+    <div id="pnrBox" style="margin-top:10px;background:var(--soft);border-radius:11px;padding:10px 12px;font-size:14.5px"></div>
     <p class="small" style="margin-top:8px">출발 24시간 전부터 30분 전까지 온라인 체크인할 수 있어요. 예약 페이지의 <b>체크인/탑승권</b> 버튼을 누르면 되고, <b>자동체크인</b>을 신청해 두면 시간이 되면 알아서 체크인돼요.</p>
   </div>
   <div class="card" style="margin-top:16px">
@@ -775,6 +776,22 @@ function renderPrep(){
 (function(){const start=new Date("2026-12-21T00:00:00+09:00"), now=new Date(); const d=Math.ceil((start-now)/864e5);
   const el=$("#dday"); el.textContent=d>0?`D-${d}`:(d>-5?"여행 중 ✈︎":"다녀왔어요");})();
 
+
+/* ---------- 항공 예약번호: 이 기기에만 저장 ---------- */
+function getPnr(){try{return localStorage.getItem("osaka-guide-pnr")||""}catch(e){return ""}}
+function renderPnr(){
+  const el=document.getElementById("pnrBox"); if(!el) return; const v=getPnr();
+  el.innerHTML = v
+   ? `<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span>예약번호</span><b style="font-family:var(--title);font-size:20px;letter-spacing:.08em;color:var(--indigo)">${esc(v)}</b>
+      <button class="btn ghost sm" onclick="copyPnr(this)">복사</button><button class="small" style="text-decoration:underline" onclick="editPnr()">수정</button></div>`
+   : `<form onsubmit="event.preventDefault();savePnr()" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span>예약번호</span>
+      <input id="pnrIn" placeholder="예약번호 6자리" maxlength="10" autocapitalize="characters" style="flex:1;min-width:120px;border:1px solid var(--line);border-radius:9px;padding:8px 10px;font:inherit;background:#fff;text-transform:uppercase">
+      <button class="btn sm">저장</button></form><div class="small" style="margin-top:4px">한 번 입력하면 이 폰에만 저장돼요 (사이트에는 안 올라가요)</div>`;
+}
+function savePnr(){const v=(document.getElementById("pnrIn").value||"").trim().toUpperCase(); if(!v) return; try{localStorage.setItem("osaka-guide-pnr",v)}catch(e){} renderPnr();}
+function editPnr(){try{localStorage.removeItem("osaka-guide-pnr")}catch(e){} renderPnr(); setTimeout(()=>{const i=document.getElementById("pnrIn"); i&&i.focus()},50);}
+async function copyPnr(b){try{await navigator.clipboard.writeText(getPnr()); b.textContent="복사됨";}catch(e){b.textContent="길게 눌러 복사";} setTimeout(()=>b.textContent="복사",1500);}
+
 /* ---------- 라우팅 ---------- */
 const PAGES=["home","plan","prep","courses","shopping","coupons","taxfree","airport","usj"];
 function setNavH(){document.documentElement.style.setProperty("--navh",document.querySelector(".top").offsetHeight+"px");}
@@ -786,7 +803,7 @@ function route(){setNavH();
   window.scrollTo({top:0,behavior:"instant"});
 }
 window.addEventListener("hashchange",route);
-renderCourses(); renderShop(); renderPlan(); renderPrep(); route();
+renderCourses(); renderShop(); renderPlan(); renderPrep(); renderPnr(); route();
 if("serviceWorker" in navigator){ window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{})); }
 </script>
 </body>
