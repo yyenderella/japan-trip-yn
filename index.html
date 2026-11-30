@@ -147,6 +147,12 @@ table.t .r{text-align:right;white-space:nowrap}
 .store-h small{color:var(--muted);font-size:13px}
 .items{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
 .it{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:13px;padding:12px 14px}
+.hotel-sec{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+.hotel-sec ul{margin-top:6px}
+.hotel-sec summary{font-family:var(--title);font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.hotel-sec summary::-webkit-details-marker{display:none}
+.hotel-sec summary::after{content:"▾";color:var(--muted);font-size:13px;transition:transform .2s}
+.hotel-sec[open] summary::after{transform:rotate(180deg)}
 .it .ck{flex:none;width:24px;height:24px;border-radius:7px;border:2px solid var(--line);background:#fff;color:#fff;font-size:13px;display:grid;place-items:center;margin-top:2px}
 .it.done .ck{background:var(--green);border-color:var(--green)}
 .it.done .nm{text-decoration:line-through;color:var(--muted)}
@@ -281,18 +287,34 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:13px;color
     <div class="kicker">OUR HOTEL · 4박</div>
     <h3 style="margin-top:6px">호텔 레갈리에 오사카 닛폰바시 사우스</h3>
     <p class="jp ja" style="color:var(--indigo);cursor:pointer;line-height:1.5" onclick="showText('〒556-0005 大阪府大阪市浪速区日本橋5丁目11-2 ホテルレガリエ大阪日本橋南','택시 기사님께 보여주세요','ここまでお願いします。','여기까지 가 주세요')">ホテルレガリエ大阪日本橋南 · 〒556-0005 大阪市浪速区日本橋5丁目11-2 <span class="small">(눌러서 크게 보기)</span></p>
-    <ul class="dots" style="margin-top:8px">
-      <li>가까운 역: <b>에비스초역</b>(사카이스지선) 도보 1~2분 · 난카이 난바역(라피트) 도보 약 10분</li>
-      <li>바로 옆에 세븐일레븐, 츠텐카쿠까지 걸어서 7분쯤</li>
-      <li>체크인 <b>16:00</b> · 체크아웃 <b>10:00</b> · 셀프 체크인</li>
-      <li>입구와 객실 비밀번호가 같아요. 입구는 <b>#</b>, 객실은 <b>잠금 해제 버튼</b>으로 열어요</li>
-      <li>체크인 전에는 1층 셀프 짐 보관 공간에 무료로 맡길 수 있어요 (체크아웃 뒤에도 맡아줬다는 후기 있음)</li>
-      <li>체크인 태블릿에 <b>예약 번호</b>가 필요해요 (호텔 메일 참고)</li>
-      <li>호텔 전화: +81 50-5574-5175</li>
-    </ul>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px">
       <a class="btn" href="https://www.google.com/maps/search/?api=1&query=HOTEL+LEGALIE+Osaka+Nipponbashi+South" target="_blank" rel="noopener">구글맵 ↗</a><a class="btn ghost" href="https://mail.naver.com/" target="_blank" rel="noopener">✉️ 호텔 메일 보기 (네이버)</a>
     </div>
+    <details class="hotel-sec"><summary>📍 위치</summary><ul class="dots">
+      <li><b>에비스초역</b>(사카이스지선) <b>1-B 출구</b>에서 걸어서 2분</li>
+      <li>바로 옆에 세븐일레븐 (24시간, ATM 있음)</li></ul></details>
+    <details class="hotel-sec"><summary>✈️ 공항 → 숙소 (호텔 추천, 약 48분 · 1,160엔)</summary><ul class="dots">
+      <li>간사이공항 → 난카이선 <b>덴가차야역</b> (39분)</li>
+      <li>걸어서 3분 → 사카이스지선 덴가차야역 → <b>에비스초역</b> (4분)</li>
+      <li>1-B 출구로 나와서 걸어서 2분</li></ul></details>
+    <details class="hotel-sec"><summary>🔑 체크인 (16시부터 · 셀프)</summary><ul class="dots">
+      <li><span class="em">출입 비밀번호는 체크인 전날(12/20) 메일로 와요</span></li>
+      <li>건물 입구 오른쪽 하얀 패널에 비밀번호 → 자동문 열림 → 엘리베이터로 방 층</li>
+      <li>방문 키패드: 주황색 테두리를 <b>두 번 터치</b> → 비밀번호 → 빨간 테두리 버튼</li>
+      <li>입구는 <b>#</b>, 방은 <b>잠금 해제 버튼</b>으로 열어요 · 문을 닫으면 자동 잠김</li>
+      <li>체크인 태블릿에 <b>예약 번호</b>가 필요해요 (호텔 메일 참고)</li>
+      <li>체크인 전엔 1층 셀프 짐 보관 공간에 무료로 맡길 수 있어요</li></ul></details>
+    <details class="hotel-sec"><summary>🚪 체크아웃 (10시까지)</summary><ul class="dots">
+      <li>방문 안쪽 <b>QR코드</b>를 찍고 방 번호 입력 후 나가기</li>
+      <li>체크아웃 뒤 짐 보관은 후기상 가능했어요. 체크인 때 확인</li></ul></details>
+    <details class="hotel-sec"><summary>🧴 방에 있는 것</summary><ul class="dots">
+      <li>핸드솝·바디워시·샴푸·컨디셔너·휴지·주방용품·세제·옷걸이·슬리퍼</li>
+      <li>수건은 <b>1인 1세트</b></li>
+      <li><span class="em">머무는 동안 청소·수건·소모품 교체 없음</span> → 수건 더 챙기거나 세탁해서 쓰기</li></ul></details>
+    <details class="hotel-sec"><summary>🍜 호텔 추천 근처</summary><ul class="dots">
+      <li><b>다이헤이노유 난바점</b> (대형 목욕탕) · 8시~새벽 1시, 쉬는 날 불규칙</li>
+      <li><b>다이세이</b> (오코노미야키) · 11:45~14:00, 17:30~21:00, 토·일 휴무</li></ul></details>
+    <p class="small" style="margin-top:8px">호텔 전화: +81 50-5574-5175 · 와이파이 비밀번호와 예약 번호는 호텔 메일에서 확인하세요</p>
   </div>
   <div class="chips sticky" id="dayChips" style="margin-top:18px"></div>
   <div id="dayBody"></div>
@@ -638,12 +660,12 @@ $("#txAmt").oninput=runTx; $("#txRate").onchange=runTx;
 const DAYS=[
  {d:"12/21 월",t:"Day 1 · 도착 & 도톤보리의 밤",intro:"진에어 LJ367로 16:50 도착. 짐만 풀고 바로 도톤보리로 가서 저녁 먹고 거리 쇼핑, 마지막엔 네온과 일루미네이션 산책이에요.",
   stops:[["16:50","간사이공항 제1터미널 도착",34.4320,135.2304,"입국 심사·짐 찾기에 1시간쯤 잡아요"],
-   ["17:50","라피트 타고 난바로",0,0,"디지털 티켓, 약 35분. 난카이 난바역에서 숙소까지 걸어서 10분쯤 (캐리어가 무거우면 택시)"],
-   ["18:45","숙소 체크인 (레갈리에 닛폰바시 사우스)",34.6579,135.5056,"셀프 체크인, 짐 두고 바로 출발"],
+   ["17:50","난카이선으로 덴가차야 → 사카이스지선 에비스초",0,0,"호텔 추천 경로, 약 48분 · 1,160엔. 에비스초역 1-B 출구에서 걸어서 2분"],
+   ["18:45","숙소 체크인 (레갈리에 닛폰바시 사우스)",34.6579,135.5056,"셀프 체크인 (전날 받은 비밀번호), 짐 두고 바로 출발"],
    ["19:15","도톤보리 저녁",34.6687,135.5025,"오코노미야키·타코야키·쿠시카츠"],
    ["20:15","도톤보리 거리 쇼핑",34.6688,135.5033,"돈키호테는 밤늦게까지 열어요. 일반 가게는 21~22시쯤 닫는 곳이 많아서 꼭 갈 곳부터"],
    ["21:15","글리코 사인 · 미도스지 일루미네이션",34.6694,135.5014,"네온 야경 사진 찍고 큰길 일루미네이션 산책 (25시까지 켜져요)"]],
-  moves:["","약 45분","도보 약 15분 / 사카이스지선 에비스초→닛폰바시 1정거장","도보 2분","도보 3분"]},
+  moves:["","약 50분","도보 약 15분 / 사카이스지선 에비스초→닛폰바시 1정거장","도보 2분","도보 3분"]},
  {d:"12/22 화",t:"Day 2 · 오사카성 & 후지스포 & 오렌지 스트리트",intro:"오전엔 오사카성, 점심 먹고 후지이데라의 글러브 전문점 후지스포로. 돌아와서 오렌지 스트리트 쇼핑, 밤엔 하루카스 야경과 신세카이 쿠시카츠.",
   stops:[["09:30","오사카성",34.6873,135.5262,"천수각 전망대와 성 공원 산책"],
    ["11:15","텐노지·아베노 점심",34.6466,135.5140,"다니마치선으로 약 10분. 아베노 큐즈몰·하루카스 식당가"],
@@ -659,7 +681,8 @@ const DAYS=[
    ["오전","슈퍼 닌텐도 월드",0,0,"정리권이나 확약권 시간에 맞춰 마리오 카트·요시·동키콩"],
    ["오후","해리 포터 · 쥬라기 공원 · 할리우드 드림",0,0,"익스프레스 패스 시간 확인하며 이동"],
    ["해 진 뒤","크리스마스 일루미네이션",0,0,"25주년 홀리데이 이벤트 분위기 즐기기"],
-   ["20:00","숙소로",0,0,"폐장 직전엔 역이 붐벼요. 조금 일찍 나오면 편해요"]],moves:[]},
+   ["20:00","숙소로",0,0,"폐장 직전엔 역이 붐벼요. 조금 일찍 나오면 편해요"],
+   ["21:00","다이헤이노유 난바점 (선택)",0,0,"호텔 추천 대형 목욕탕, 새벽 1시까지. 하루 종일 걸은 다리 풀기"]],moves:[]},
  {d:"12/24 목",t:"Day 4 · 크리스마스 이브",intro:"늦잠 자고 느긋하게. 우메다 크리스마스 마켓을 돌고, 해 지면 우메키타 공원 일루미네이션과 나카노시마 빛의 르네상스까지.",
   stops:[["11:30","우메다 점심",34.7025,135.4959,"오사카역 주변 지하 식당가"],
    ["13:00","한큐 우메다 크리스마스 마켓",34.7031,135.4985,"본점 9층, 8m 미러볼 트리와 회전목마"],
@@ -673,10 +696,10 @@ const DAYS=[
   stops:[["09:30","체크아웃 + 짐 맡기기",34.6579,135.5056,"체크아웃 뒤에도 짐을 맡아줬다는 후기가 있어요. 체크인 때 한 번 확인"],
    ["10:00","돈키호테 도톤보리점",34.6688,135.5033,"쿠폰 + 면세. 한 영수증으로 몰아 사기"],
    ["12:00","551 호라이 난바 본점",34.6656,135.5030,"부타만 점심·포장"],
-   ["13:15","숙소에서 짐 찾기",34.6579,135.5056,"캐리어 찾아서 난카이 난바역으로 (도보 10분)"],
-   ["14:00","라피트 탑승",34.6627,135.5016,"난카이 난바역 → 간사이공항"],
-   ["14:40","간사이공항 제1터미널",34.4320,135.2304,"세관 키오스크(면세 확인) → 진에어 수하물 → 출국 · 17:50 출발"]],
-  moves:["도보 약 15분","도보 5분","도보 약 12분","도보 10분","라피트 약 35분"]}
+   ["13:15","숙소에서 짐 찾기",34.6579,135.5056,"캐리어 찾아서 에비스초역으로 (도보 2분)"],
+   ["13:30","에비스초 → 덴가차야 → 난카이선",0,0,"사카이스지선 4분, 덴가차야에서 난카이 공항행으로 환승 (약 45분)"],
+   ["14:20","간사이공항 제1터미널",34.4320,135.2304,"세관 키오스크(면세 확인) → 진에어 수하물 → 출국 · 17:50 출발"]],
+  moves:["도보 약 15분","도보 5분","도보 약 12분","도보 2분","약 45분"]}
 ];
 let curDay=0;
 function renderPlan(){
