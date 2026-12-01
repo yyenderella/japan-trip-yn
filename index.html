@@ -147,6 +147,10 @@ table.t .r{text-align:right;white-space:nowrap}
 .store-h small{color:var(--muted);font-size:13px}
 .items{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
 .it{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:13px;padding:12px 14px}
+.must{display:flex;flex-wrap:wrap;gap:8px}
+.must button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:7px 12px;font-size:14px;display:inline-flex;gap:6px;align-items:center}
+.must button b{font-family:var(--title)}
+.must button span{font-size:12px;color:#fff;background:var(--indigo);border-radius:99px;padding:1px 7px}
 .hotel-sec{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
 .hotel-sec ul{margin-top:6px}
 .hotel-sec summary{font-family:var(--title);font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}
@@ -254,6 +258,10 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:13px;color
     </svg>
   </div>
 
+<div class="card sec" id="mustCard">
+  <div class="kicker">MUST GO · 무조건 가는 곳</div>
+  <div class="must" id="mustList" style="margin-top:10px"></div>
+</div>
   <div class="tiles">
     <a class="tile" href="#plan"><div class="ic">🎄</div><b>우리 일정</b><span>12/21–12/25 날짜별 동선</span></a>
     <a class="tile" href="#prep"><div class="ic">✅</div><b>준비</b><span>알아둘 것·해야 할 것</span></a>
@@ -605,8 +613,9 @@ function areaSvg(pts){
   const midLat=(Math.min(...lats)+Math.max(...lats))/2, k=Math.cos(midLat*Math.PI/180);
   const minX=Math.min(...lngs)*k,maxX=Math.max(...lngs)*k,minY=Math.min(...lats),maxY=Math.max(...lats);
   const NARROW=window.innerWidth<720, W=NARROW?330:420, H=NARROW?300:340, pad=NARROW?58:64, FS=NARROW?13.5:13.5, cx=(minX+maxX)/2, cy=(minY+maxY)/2;
-  const s=Math.min((W-pad*2)/Math.max(maxX-minX,0.003),(H-pad*2)/Math.max(maxY-minY,0.003));
-  const xy=pts.map(p=>({x:W/2+(p.lng*k-cx)*s,y:H/2-(p.lat-cy)*s}));
+  const sx0=(W-pad*2)/Math.max(maxX-minX,0.003), sy0=(H-pad*2)/Math.max(maxY-minY,0.003);
+  const SX=Math.min(sx0,sy0*1.8), SY=Math.min(sy0,sx0*1.8); // 약간 늘려서 빈 공간을 채움 (개념도)
+  const xy=pts.map(p=>({x:W/2+(p.lng*k-cx)*SX,y:H/2-(p.lat-cy)*SY}));
   for(let it=0;it<40;it++)for(let a=0;a<xy.length;a++)for(let b=0;b<xy.length;b++){if(a===b)continue;
     const dx=xy[a].x-xy[b].x,dy=xy[a].y-xy[b].y,d=Math.hypot(dx,dy)||.1; if(d<58){const m=(58-d)/2;xy[a].x+=dx/d*m+(a>b?.3:0);xy[a].y+=dy/d*m+(a>b?.6:0);}}
   xy.forEach(p=>{p.x=Math.max(18,Math.min(W-18,p.x));p.y=Math.max(20,Math.min(H-18,p.y));});
@@ -721,15 +730,16 @@ const DAYS=[
    ["해 진 뒤","크리스마스 일루미네이션",0,0,"25주년 홀리데이 이벤트 분위기 즐기기"],
    ["20:00","숙소로",0,0,"폐장 직전엔 역이 붐벼요. 조금 일찍 나오면 편해요"],
    ["21:00","다이헤이노유 난바점 (선택)",0,0,"호텔 추천 대형 목욕탕, 새벽 1시까지. 하루 종일 걸은 다리 풀기"]],moves:[]},
- {d:"12/24 목",t:"Day 4 · 크리스마스 이브",intro:"늦잠 자고 느긋하게. 우메다 크리스마스 마켓을 돌고, 해 지면 우메키타 공원 일루미네이션과 나카노시마 빛의 르네상스까지.",
+ {d:"12/24 목",t:"Day 4 · 크리스마스 이브",intro:"늦잠 자고 느긋하게. 우메다 크리스마스 마켓과 헵파이브 관람차, 공중정원 노을을 보고, 해 지면 우메키타 공원 일루미네이션과 나카노시마 빛의 르네상스까지.",
   stops:[["11:30","우메다 점심",34.7025,135.4959,"오사카역 주변 지하 식당가"],
    ["13:00","한큐 우메다 크리스마스 마켓",34.7031,135.4985,"본점 9층, 8m 미러볼 트리와 회전목마"],
-   ["14:30","루쿠아·그랜드 프론트 쇼핑",34.7040,135.4950,"선물 쇼핑"],
+   ["14:15","헵파이브 관람차",34.7040,135.5006,"빨간 관람차에서 우메다 전경, 한 바퀴 약 15분"],
+   ["15:00","루쿠아·그랜드 프론트 쇼핑",34.7040,135.4950,"선물 쇼핑"],
    ["16:15","우메다 스카이빌딩",34.7053,135.4896,"공중정원에서 노을 감상, 1층 크리스마스 마켓 (25m LED 트리)"],
    ["17:30","우메키타 공원",34.7058,135.4930,"17시부터 샴페인 골드 일루미네이션, 크리스마스 이벤트 GRAND GREEN HOLIDAY 진행 중"],
    ["19:00","OSAKA 빛의 르네상스",34.6930,135.5045,"오사카 시청~나카노시마 공원, 요도야바시역"],
    ["20:30","예약한 크리스마스 디너",34.6690,135.5020,"이브 저녁은 꼭 미리 예약"]],
-  moves:["도보 5분","도보 5분","도보 10분","도보 5분","택시 10분 / 지하철","지하철 약 10분"]},
+  moves:["도보 5분","도보 3분","도보 10분","도보 10분","도보 5분","택시 10분 / 지하철","지하철 약 10분"]},
  {d:"12/25 금",t:"Day 5 · 마지막 쇼핑 & 귀국",intro:"진에어 LJ368 17:50 출발. 오전엔 돈키호테에서 몰아 사고, 공항엔 3시간 전쯤 도착해서 세관 키오스크부터 가요.",
   stops:[["09:30","체크아웃 + 짐 맡기기",34.6579,135.5056,"체크아웃 뒤에도 짐을 맡아줬다는 후기가 있어요. 체크인 때 한 번 확인"],
    ["10:00","돈키호테 도톤보리점",34.6688,135.5033,"쿠폰 + 면세. 한 영수증으로 몰아 사기"],
@@ -792,6 +802,12 @@ function savePnr(){const v=(document.getElementById("pnrIn").value||"").trim().t
 function editPnr(){try{localStorage.removeItem("osaka-guide-pnr")}catch(e){} renderPnr(); setTimeout(()=>{const i=document.getElementById("pnrIn"); i&&i.focus()},50);}
 async function copyPnr(b){try{await navigator.clipboard.writeText(getPnr()); b.textContent="복사됨";}catch(e){b.textContent="길게 눌러 복사";} setTimeout(()=>b.textContent="복사",1500);}
 
+
+/* ---------- 꼭 갈 곳 ---------- */
+const MUST=[["오사카성",1],["후지스포",1],["오렌지 스트리트",1],["하루카스 야경",1],["USJ",2],["헵파이브",3],["공중정원",3],["우메키타 공원",3],["미도스지 일루미네이션",0],["도톤보리",0],["돈키호테",4]];
+function renderMust(){const el=document.getElementById("mustList"); if(!el) return;
+  el.innerHTML=MUST.map(([n,d])=>`<button onclick="curDay=${d};location.hash='plan';renderPlan()"><b>${n}</b><span>Day ${d+1}</span></button>`).join("")+`<div class="small" style="width:100%;margin-top:4px">누르면 그날 일정으로 가요 · 돈키호테는 Day 1 밤에도 들러요</div>`;}
+
 /* ---------- 라우팅 ---------- */
 const PAGES=["home","plan","prep","courses","shopping","coupons","taxfree","airport","usj"];
 function setNavH(){document.documentElement.style.setProperty("--navh",document.querySelector(".top").offsetHeight+"px");}
@@ -803,7 +819,7 @@ function route(){setNavH();
   window.scrollTo({top:0,behavior:"instant"});
 }
 window.addEventListener("hashchange",route);
-renderCourses(); renderShop(); renderPlan(); renderPrep(); renderPnr(); route();
+renderCourses(); renderShop(); renderPlan(); renderPrep(); renderPnr(); renderMust(); route();
 if("serviceWorker" in navigator){ window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{})); }
 </script>
 </body>
