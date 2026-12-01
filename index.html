@@ -164,6 +164,11 @@ table.t .r{text-align:right;white-space:nowrap}
 .it .nm{font-weight:700;font-size:15px}
 .it .jp{font-family:"Noto Serif JP",serif;color:var(--indigo);font-size:14px;cursor:pointer;line-height:1.4}
 .it .jp:hover{text-decoration:underline}
+.it>div{min-width:0}.it .jp{word-break:break-all}
+.it .thumb{flex:none;width:64px;height:64px;border-radius:10px;object-fit:cover;background:#f3efe6;cursor:zoom-in}
+.it .thumb.none{display:grid;place-items:center;font-size:20px;opacity:.35;cursor:default}
+.imgview{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:200;padding:20px}
+.imgview.on{display:flex}.imgview img{max-width:100%;max-height:100%;border-radius:12px}
 .sub-h{grid-column:1/-1;font-size:13px;font-weight:700;color:var(--muted);margin-top:4px}
 
 .show{position:fixed;inset:0;background:#fff;z-index:60;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px 24px;cursor:pointer}
@@ -580,6 +585,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:13px;color
 
 <footer><div class="wrap">오사카 여행 가이드 · 2026년 11월 기준으로 정리했어요. 요금·쿠폰·운행 시간은 바뀔 수 있으니 이용 전에 공식 안내를 확인하세요.</div></footer>
 
+<div class="imgview" id="imgView" onclick="this.classList.remove('on')"><img id="imgBig" alt=""></div>
 <div class="show" id="show" onclick="this.classList.remove('on')">
   <span class="x">닫기 ✕</span>
   <div class="jbig" id="showJa"></div><div class="ko" id="showKo"></div>
@@ -669,8 +675,29 @@ function renderCourses(){
 }
 
 /* ---------- 쇼핑 ---------- */
-const STORES=[["세븐일레븐","🏪"],["로손","🏪"],["패밀리마트","🏪"],["편의점 공통","🏪","세븐·로손·패밀리마트 어디서나"],["돈키호테·마트","🛒"],["드럭스토어","💊","돈키호테에도 많아요 · 쿠폰 메뉴 참고"],["KALDI","☕"],["기념품 과자","🎁","공항·역 기념품점"]];
+const STORES=[["돈키호테","🛒","24시간 · Day 1 밤 메인 쇼핑"],["드럭스토어","💄","돈키호테 2층에도 많아요"],["다이소","🎀","난바·신사이바시에 매장 많아요"],["로손","🏪","빵·디저트 맛집"],["패밀리마트","🏪"],["세븐일레븐","🏪","도시락·삼각김밥 맛집"],["편의점 공통","🏪","세븐·로손·패밀리마트 어디서나"],["기념품 과자","🎁","시내엔 파는 곳이 적어요 · 간사이공항 TASTE OF JAPAN 기념품점에서 로이스·도쿄바나나·시로이코이비토를 팔아요"]];
 const ITEMS=[
+ ["돈키호테","","브레스케어 (입냄새 캡슐)","ブレスケア","breathcare","마늘·술 먹은 뒤에. 민트·복숭아 맛"],
+ ["돈키호테","","모리나가 베이크 크리미치즈","森永 ベイク クリーミーチーズ","bake","작은 치즈케이크 맛 초콜릿. 커피랑 같이"],
+ ["돈키호테","","일본 킷캣 (진한 말차 등)","キットカット 濃い抹茶","kitkat","말차·딸기·호지차 등 한정 맛. 개별 포장이라 선물용"],
+ ["드럭스토어","","캔메이크 시크릿 뷰티 파우더","キャンメイク シークレットビューティーパウダー","canmake","쌩얼에도 쓰는 가벼운 하얀 파우더"],
+ ["드럭스토어","","시세이도 뷰러","資生堂 アイラッシュカーラー","",""],
+ ["다이소","","산리오 투명 동전 지갑","サンリオ コインケース","sanrio","동전 정리용으로 딱"],
+ ["다이소","","후리카케 (여러 맛)","ふりかけ","",""],
+ ["로손","","모찌롤 (홋카이도 생크림)","もち食感ロール","mochiroll","쫀득한 롤케이크. 냉장 코너"],
+ ["로손","","모찌뿌요","もちぷよ","mochipuyo","쫀득한 빵 안에 크림 가득. 냉장 코너"],
+ ["로손","","프리미엄 롤케이크","プレミアムロールケーキ","rollcake","냉장 코너"],
+ ["로손","","오하요 브륄레 (아이스)","オハヨー ブリュレ","brulee","설탕 코팅 톡 깨먹는 아이스. 냉동 코너"],
+ ["패밀리마트","","수플레 푸딩","スフレ・プリン","souffle","위는 수플레, 아래는 푸딩. 냉장 코너"],
+ ["세븐일레븐","","반숙 계란 주먹밥","半熟煮玉子 おにぎり","onigiri","데우면 더 맛있어요"],
+ ["세븐일레븐","","초콧토 구미 샤인머스캣","チョコっとグミ シャインマスカット味","chocotto","초코 코팅 샤인머스캣 젤리"],
+ ["편의점 공통","","페투치네 구미","フェットチーネグミ","fettuccine","어떤 맛이든 맛있대요. 다이소에도 있어요"],
+ ["편의점 공통","","노벨 페타구 구미","ノーベル ペタグーグミ","",""],
+ ["편의점 공통","","닛신 돈베이 키츠네 우동 (컵우동)","日清のどん兵衛 きつねうどん","donbei","큰 유부 한 장. 국물은 달달한 편"],
+ ["기념품 과자","","로이스 생초콜릿","ロイズ 生チョコレート","royce","오리지널·카라멜 추천. 냉장 보관"],
+ ["기념품 과자","","로이스 감자칩 초콜릿","ロイズ ポテトチップチョコレート","","단짠. 오리지널 추천"],
+ ["기념품 과자","","시로이코이비토","白い恋人","shiroi","고급진 화이트초코 쿠키"],
+ ["기념품 과자","","도쿄 바나나","東京ばな奈","tokyobanana","바나나 크림 카스텔라"],
 ];
 let checked={}; try{checked=JSON.parse(localStorage.getItem("osaka-guide-checks2")||"{}")}catch(e){}
 const saveChecks=()=>{try{localStorage.setItem("osaka-guide-checks2",JSON.stringify(checked))}catch(e){}};
@@ -683,13 +710,15 @@ function renderShop(){
     let body="",last=null;
     its.forEach(({it,i})=>{ if(it[1]&&it[1]!==last){body+=`<div class="sub-h">${it[1]}</div>`;last=it[1];}
       body+=`<div class="it ${checked[i]?"done":""}"><button class="ck" aria-label="체크" onclick="checked[${i}]=!checked[${i}];saveChecks();renderShop()">${checked[i]?"✓":""}</button>
-        <div><div class="nm">${esc(it[2])}</div><div class="jp" onclick="showJa(${i})">${esc(it[3])}</div></div></div>`;});
+        ${it[4]?`<img class="thumb" src="shop/${it[4]}.jpg" alt="" loading="lazy" onclick="showImg('shop/${it[4]}.jpg')">`:`<div class="thumb none">📷</div>`}
+        <div><div class="nm">${esc(it[2])}</div><div class="jp" onclick="showJa(${i})">${esc(it[3])}</div>${it[5]?`<div class="small" style="margin-top:2px">${esc(it[5])}</div>`:""}</div></div>`;});
     const done=its.filter(({i})=>checked[i]).length;
     html+=`<div class="store sec" style="margin-top:22px"><div class="store-h"><span class="e">${e}</span><b>${k}</b><small>${done}/${its.length}${d?` · ${d}`:""}</small></div><div class="items">${body}</div></div>`;
   });
   $("#shopBody").innerHTML=html||(ITEMS.length?`<p class="small">검색 결과가 없어요.</p>`:`<div class="card" style="margin-top:16px;text-align:center"><p class="small">아직 비어 있어요. 사고 싶은 걸 알려주면 여기에 넣어둘게요.</p></div>`);
 }
 function showText(ja,ko,ask,askKo){ $("#showJa").textContent=ja; $("#showKo").textContent=ko; $("#showAsk").textContent=ask; $("#showAskKo").textContent=askKo; $("#show").classList.add("on"); }
+function showImg(src){$("#imgBig").src=src;$("#imgView").classList.add("on");}
 function showJa(i){ showText(ITEMS[i][3],ITEMS[i][2],"これはありますか？","이거 있나요?"); }
 $("#shopQ").addEventListener("input",renderShop);
 let rArm=false;
