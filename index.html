@@ -585,7 +585,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:13px;color
 
 <footer><div class="wrap">오사카 여행 가이드 · 2026년 11월 기준으로 정리했어요. 요금·쿠폰·운행 시간은 바뀔 수 있으니 이용 전에 공식 안내를 확인하세요.</div></footer>
 
-<div class="imgview" id="imgView" onclick="this.classList.remove('on')"><img id="imgBig" alt=""></div>
+<div class="imgview" id="imgView" onclick="this.classList.remove('on')"><img id="imgBig" alt="" referrerpolicy="no-referrer"></div>
 <div class="show" id="show" onclick="this.classList.remove('on')">
   <span class="x">닫기 ✕</span>
   <div class="jbig" id="showJa"></div><div class="ko" id="showKo"></div>
@@ -677,26 +677,26 @@ function renderCourses(){
 /* ---------- 쇼핑 ---------- */
 const STORES=[["돈키호테","🛒","24시간 · Day 1 밤 메인 쇼핑"],["드럭스토어","💄","돈키호테 2층에도 많아요"],["다이소","🎀","난바·신사이바시에 매장 많아요"],["로손","🏪","빵·디저트 맛집"],["패밀리마트","🏪"],["세븐일레븐","🏪","도시락·삼각김밥 맛집"],["편의점 공통","🏪","세븐·로손·패밀리마트 어디서나"],["기념품 과자","🎁","시내엔 파는 곳이 적어요 · 간사이공항 TASTE OF JAPAN 기념품점에서 로이스·도쿄바나나·시로이코이비토를 팔아요"]];
 const ITEMS=[
- ["돈키호테","","브레스케어 (입냄새 캡슐)","ブレスケア","breathcare","마늘·술 먹은 뒤에. 민트·복숭아 맛"],
- ["돈키호테","","모리나가 베이크 크리미치즈","森永 ベイク クリーミーチーズ","bake","작은 치즈케이크 맛 초콜릿. 커피랑 같이"],
- ["돈키호테","","일본 킷캣 (진한 말차 등)","キットカット 濃い抹茶","kitkat","말차·딸기·호지차 등 한정 맛. 개별 포장이라 선물용"],
- ["드럭스토어","","캔메이크 시크릿 뷰티 파우더","キャンメイク シークレットビューティーパウダー","canmake","쌩얼에도 쓰는 가벼운 하얀 파우더"],
- ["드럭스토어","","아누아 클리어 앤 모이스처 W케어 세트","アヌア クリア＆モイスチャー Wケアセット","anua","일본 한정. 아젤라익애씨드 15% 세럼, 지성 피부 추천. 3천엔대"],
- ["드럭스토어","","클럽 쌩얼 파우더","クラブ すっぴんパウダー","suppin","쌩얼에 바르는 약용 파우더. 자기 전에 발라도 OK"],
- ["드럭스토어","","로토 요준스이 (인공눈물)","ロート 養潤水","rohto","자기 전 한 방울, 건조한 눈에. 렌즈 낀 상태로는 쓰면 안 돼요"],
- ["다이소","","산리오 투명 동전 지갑","サンリオ コインケース","sanrio","동전 정리용으로 딱"],
- ["로손","","모찌롤 (홋카이도 생크림)","もち食感ロール","mochiroll","쫀득한 롤케이크. 냉장 코너"],
- ["로손","","모찌뿌요","もちぷよ","mochipuyo","쫀득한 빵 안에 크림 가득. 냉장 코너"],
- ["로손","","프리미엄 롤케이크","プレミアムロールケーキ","rollcake","냉장 코너"],
- ["로손","","오하요 브륄레 (아이스)","オハヨー ブリュレ","brulee","설탕 코팅 톡 깨먹는 아이스. 냉동 코너"],
- ["패밀리마트","","수플레 푸딩","スフレ・プリン","souffle","위는 수플레, 아래는 푸딩. 냉장 코너"],
- ["세븐일레븐","","반숙 계란 주먹밥","半熟煮玉子 おにぎり","onigiri","데우면 더 맛있어요"],
- ["세븐일레븐","","초콧토 구미 샤인머스캣","チョコっとグミ シャインマスカット味","chocotto","초코 코팅 샤인머스캣 젤리"],
- ["편의점 공통","","페투치네 구미","フェットチーネグミ","fettuccine","어떤 맛이든 맛있대요. 다이소에도 있어요"],
- ["편의점 공통","","닛신 돈베이 키츠네 우동 (컵우동)","日清のどん兵衛 きつねうどん","donbei","큰 유부 한 장. 국물은 달달한 편"],
- ["기념품 과자","","로이스 생초콜릿","ロイズ 生チョコレート","royce","오리지널·카라멜 추천. 냉장 보관"],
- ["기념품 과자","","시로이코이비토","白い恋人","shiroi","고급진 화이트초코 쿠키"],
- ["기념품 과자","","도쿄 바나나","東京ばな奈","tokyobanana","바나나 크림 카스텔라"],
+ ["돈키호테","","브레스케어 (입냄새 캡슐)","ブレスケア","https://www.matsukiyococokara-online.com/store/media/catalog/product/4/9/4987072502594_01_f08d666c09654f607bd9ce50a85f8fab.jpg","마늘·술 먹은 뒤에. 민트·복숭아 맛"],
+ ["돈키호테","","모리나가 베이크 크리미치즈","森永 ベイク クリーミーチーズ","https://static.honichi.com/uploads/goods/maker_item/image/6986/image?v=1753752235","작은 치즈케이크 맛 초콜릿. 커피랑 같이"],
+ ["돈키호테","","일본 킷캣 (진한 말차 등)","キットカット 濃い抹茶","https://www.matsukiyococokara-online.com/store/media/catalog/product/4/9/4902201181211_01_25d4f49771c4c1683235a6aae902cb09.jpg","말차·딸기·호지차 등 한정 맛. 개별 포장이라 선물용"],
+ ["드럭스토어","","캔메이크 시크릿 뷰티 파우더","キャンメイク シークレットビューティーパウダー","https://www.matsukiyococokara-online.com/store/media/catalog/product/4/9/4901008309446_01_f08d666c09654f607bd9ce50a85f8fab.jpg","쌩얼에도 쓰는 가벼운 하얀 파우더"],
+ ["드럭스토어","","아누아 클리어 앤 모이스처 W케어 세트","アヌア クリア＆モイスチャー Wケアセット","https://img-maquia.hpplus.jp/ogp/image/e5/e5f36361-5802-404d-a65a-2da8a108ae79-700x700.jpg","일본 한정. 아젤라익애씨드 15% 세럼, 지성 피부 추천. 3천엔대"],
+ ["드럭스토어","","클럽 쌩얼 파우더","クラブ すっぴんパウダー","https://cache-cdn.cosme.net/media/product/10236/skuimg-d_84525.jpg","쌩얼에 바르는 약용 파우더. 자기 전에 발라도 OK"],
+ ["드럭스토어","","로토 요준스이 (인공눈물)","ロート 養潤水","https://greenbeans.com/images-v3/89edeb69-fe10-49ca-baab-5c51900239b9/8f9915dd-0de1-42ea-8abe-0735475676f9/300x300.jpg","자기 전 한 방울, 건조한 눈에. 렌즈 낀 상태로는 쓰면 안 돼요"],
+ ["다이소","","산리오 투명 동전 지갑","サンリオ コインケース","https://ix.aacdn.jp/ichioshi/articles/img/700101/26844/ichioshi_article_topimg_original.jpg?im=AspectCrop=(16,9),xPosition=.5,yPosition=.5;Resize,width=640","동전 정리용으로 딱"],
+ ["로손","","모찌롤 (홋카이도 생크림)","もち食感ロール","https://asset.watch.impress.co.jp/img/grw/docs/1496/300/1_l.jpg","쫀득한 롤케이크. 냉장 코너"],
+ ["로손","","모찌뿌요","もちぷよ","https://tokubai-news-photo-production.tokubai.co.jp/c/f=jpg,u=0,w=1400/8dc7/c3ce/d7bb/43ce/13ce/218f/18d5/c3a1/b9ea26e498b72aa7.jpg","쫀득한 빵 안에 크림 가득. 냉장 코너"],
+ ["로손","","프리미엄 롤케이크","プレミアムロールケーキ","https://asset.watch.impress.co.jp/img/grw/docs/2036/063/01_l.jpg","냉장 코너"],
+ ["로손","","오하요 브륄레 (아이스)","オハヨー ブリュレ","https://prtimes.jp/i/27905/36/resize/d27905-36-865826-6.jpg","설탕 코팅 톡 깨먹는 아이스. 냉동 코너"],
+ ["패밀리마트","","수플레 푸딩","スフレ・プリン","https://www.family.co.jp/content/dam/family/company/news_releases/2023/souffle_pudding.jpg","위는 수플레, 아래는 푸딩. 냉장 코너"],
+ ["세븐일레븐","","반숙 계란 주먹밥","半熟煮玉子 おにぎり","https://d1vqr0cheeo2qs.cloudfront.net/wowjapan/images/wp-content/uploads/2020/03/onigiri-4.jpg","데우면 더 맛있어요"],
+ ["세븐일레븐","","초콧토 구미 샤인머스캣","チョコっとグミ シャインマスカット味","https://www.appbank.net/wp-content/uploads/2023/04/711_0417-1.jpeg","초코 코팅 샤인머스캣 젤리"],
+ ["편의점 공통","","페투치네 구미","フェットチーネグミ","https://greenbeans.com/images-v3/89edeb69-fe10-49ca-baab-5c51900239b9/6ee21400-cb70-412a-8ed6-ae1bcb208d0e/500x500.jpg","어떤 맛이든 맛있대요. 다이소에도 있어요"],
+ ["편의점 공통","","닛신 돈베이 키츠네 우동 (컵우동)","日清のどん兵衛 きつねうどん","https://img1.kakaku.k-img.com/images/productimage/l/K0000794748.jpg","큰 유부 한 장. 국물은 달달한 편"],
+ ["기념품 과자","","로이스 생초콜릿","ロイズ 生チョコレート","https://shop.r10s.jp/tricotbyyamasanfujiya/cabinet/04407484/item_royce/aulait.jpg","오리지널·카라멜 추천. 냉장 보관"],
+ ["기념품 과자","","시로이코이비토","白い恋人","https://www.hokkaido-airports.com/ja/new-chitose/assets/pages/special/restricted-area/img/category05/shop2-1.jpg","고급진 화이트초코 쿠키"],
+ ["기념품 과자","","도쿄 바나나","東京ばな奈","https://static.gltjp.com/glt/data/directory/11000/10986/20220829_091048_798d9bac_w1920.webp","바나나 크림 카스텔라"],
 ];
 let checked={}; try{checked=JSON.parse(localStorage.getItem("osaka-guide-checks2")||"{}")}catch(e){}
 const saveChecks=()=>{try{localStorage.setItem("osaka-guide-checks2",JSON.stringify(checked))}catch(e){}};
@@ -709,7 +709,7 @@ function renderShop(){
     let body="",last=null;
     its.forEach(({it,i})=>{ if(it[1]&&it[1]!==last){body+=`<div class="sub-h">${it[1]}</div>`;last=it[1];}
       body+=`<div class="it ${checked[i]?"done":""}"><button class="ck" aria-label="체크" onclick="checked[${i}]=!checked[${i}];saveChecks();renderShop()">${checked[i]?"✓":""}</button>
-        ${it[4]?`<img class="thumb" src="shop/${it[4]}.jpg" alt="" loading="lazy" onclick="showImg('shop/${it[4]}.jpg')">`:`<div class="thumb none">📷</div>`}
+        ${it[4]?`<img class="thumb" src="${it[4]}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=&quot;thumb none&quot;>📷</div>'" onclick="showImg(this.src)">`:`<div class="thumb none">📷</div>`}
         <div><div class="nm">${esc(it[2])}</div><div class="jp" onclick="showJa(${i})">${esc(it[3])}</div>${it[5]?`<div class="small" style="margin-top:2px">${esc(it[5])}</div>`:""}</div></div>`;});
     const done=its.filter(({i})=>checked[i]).length;
     html+=`<div class="store sec" style="margin-top:22px"><div class="store-h"><span class="e">${e}</span><b>${k}</b><small>${done}/${its.length}${d?` · ${d}`:""}</small></div><div class="items">${body}</div></div>`;
