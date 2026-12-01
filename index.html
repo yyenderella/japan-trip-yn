@@ -115,6 +115,7 @@ ul.dots{padding-left:20px} ul.dots li{margin:5px 0}
 .stop{position:relative;margin-bottom:14px}
 .stop .n{position:absolute;left:-30px;top:2px;width:24px;height:24px;border-radius:50%;background:var(--indigo);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center}
 .stop b{font-size:16px}
+.stop p b{font-size:inherit}
 .stop .t{font-size:13px;color:var(--red);font-weight:700;margin-left:6px}
 .stop p{font-size:14px;color:var(--muted)}
 .move{font-size:12.5px;color:var(--muted);margin:-6px 0 12px;padding-left:2px}
@@ -204,6 +205,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:13px;color
   .chips button{padding:8px 13px}
   .stop{margin-bottom:12px}
   .stop b{font-size:16.5px;display:block}
+  .stop p b{display:inline;font-size:inherit;color:var(--ink)}
   .stop .t{display:inline-block;margin:0 0 1px}
   .stop p{font-size:14.5px}
   .grid{gap:12px}
@@ -641,11 +643,10 @@ function renderCourses(){
   const pts=c.stops.map((s,i)=>({name:s[0],lat:s[1],lng:s[2],n:i+1}));
   const groups=[];pts.forEach(p=>{const g=groups[groups.length-1];if(g&&km(g[0],p)<2.2)g.push(p);else groups.push([p]);});
   const maps=c.noMap?`<div class="note blue">파크 안 동선은 당일 정리권 시간에 따라 달라져서 지도 대신 순서만 정리했어요.</div>`:groups.filter(g=>g.length>1).map(g=>`<div class="map-lbl">${esc(g[0].name)} 주변</div>${areaSvg(g)}`).join("");
-  const q=c.stops.filter(s=>s[2]).map(s=>encodeURIComponent(s[0]+(c.id==="kyoto"?" 교토":" 오사카")));
-  const gm=`https://www.google.com/maps/dir/?api=1&origin=${q[0]}&destination=${q[q.length-1]}${q.length>2?`&waypoints=${q.slice(1,-1).join("%7C")}`:""}&travelmode=transit`;
+  const gm=gmRoute(c.stops.filter(s=>s[1]).map(s=>[s[1],s[2]]));
   $("#courseBody").innerHTML=`<div class="course">
     <div class="c-head"><h2>${c.name}</h2><p class="sec-sub">${c.intro}</p></div><div class="c-map">${maps}<a class="btn" style="margin-top:12px" href="${gm}" target="_blank" rel="noopener">구글맵에서 이 동선 보기 ↗</a></div>
-    <div class="card c-stops"><div class="stops">${c.stops.map((s,i)=>`<div class="stop"><span class="n">${i+1}</span><b>${esc(s[0])}</b>${s[3]!=="—"?`<span class="t">${s[3]}</span>`:""}<p>${esc(s[4]).replace(/&lt;(\/?)b&gt;/g,"<$1b>")}</p></div>${c.moves[i]?`<div class="move">↓ ${c.moves[i]}</div>`:""}`).join("")}</div></div>
+    <div class="card c-stops"><div class="stops">${c.stops.map((s,i)=>`<div class="stop"><span class="n">${i+1}</span><b>${esc(s[0])}</b>${s[3]!=="—"?`<span class="t">${s[3]}</span>`:""}<p>${esc(s[4]).replace(/&lt;(\/?)b&gt;/g,"<$1b>")}</p></div>${c.moves[i]?`<div class="move">↓ ${c.moves[i]}${courseLeg(c,i)}</div>`:""}`).join("")}</div></div>
   </div>`;
 }
 
@@ -751,7 +752,11 @@ const DAYS=[
    ["14:20","간사이공항 제1터미널",34.4320,135.2304,"세관 키오스크(면세 확인) → 진에어 수하물 → 출국 · 17:50 출발"]],
   moves:["도보 약 15분","도보 5분","도보 7분","도보 약 12분","도보 2분","약 45분"]}
 ];
+function gmRoute(pts){const u=[];pts.forEach(p=>{const k=p[0].toFixed(4)+","+p[1].toFixed(4);if(u[u.length-1]!==k)u.push(k);});return u.length<2?"":"https://www.google.com/maps/dir/"+u.join("/")+"/";}
+function gmLeg(a,b,walk){return `https://www.google.com/maps/dir/?api=1&origin=${a[0]},${a[1]}&destination=${b[0]},${b[1]}&travelmode=${walk?"walking":"transit"}`;}
 let curDay=0;
+function courseLeg(c,i){if(c.noMap)return "";const a=c.stops[i],b=c.stops[i+1];if(!a||!b||!a[1]||!b[1])return "";return ` · <a href="${gmLeg([a[1],a[2]],[b[1],b[2]],/^도보/.test(c.moves[i]))}" target="_blank" rel="noopener">길찾기 ↗</a>`;}
+function legLink(c,i){if(c.noMap)return "";const a=c.stops[i],b=c.stops.slice(i+1).find(x=>x[2]);if(!a[2]||!b)return "";if(Math.abs(a[2]-b[2])<1e-4&&Math.abs(a[3]-b[3])<1e-4)return "";return ` · <a href="${gmLeg([a[2],a[3]],[b[2],b[3]],/^도보/.test(c.moves[i]))}" target="_blank" rel="noopener">길찾기 ↗</a>`;}
 function renderPlan(){
   $("#dayChips").innerHTML=DAYS.map((d,i)=>`<button class="${i===curDay?"on":""}" onclick="curDay=${i};renderPlan()">Day ${i+1}<small>${d.d}</small></button>`).join("");
   const c=DAYS[curDay];
@@ -761,11 +766,11 @@ function renderPlan(){
     const pts=c.stops.map((s,i)=>({name:s[1],lat:s[2],lng:s[3],n:i+1})).filter(p=>p.lat);
     const groups=[];pts.forEach(p=>{const g=groups[groups.length-1];if(g&&km(g[g.length-1],p)<1.2)g.push(p);else groups.push([p]);});
     maps=groups.filter(g=>g.length>1).map(g=>`<div class="map-lbl">${esc(g[0].name)} 주변</div>${areaSvg(g)}`).join("");
-    const q=c.stops.filter(s=>s[2]).map(s=>encodeURIComponent(s[1].replace(/ \+.*$/,"").replace(/ → .*$/,"")+(curDay===2&&s[2]>34.9?" 교토":" 오사카")));
-    maps+=`<a class="btn" style="margin-top:12px" href="https://www.google.com/maps/dir/?api=1&origin=${q[0]}&destination=${q[q.length-1]}${q.length>2?`&waypoints=${q.slice(1,-1).join("%7C")}`:""}&travelmode=transit" target="_blank" rel="noopener">구글맵에서 이 동선 보기 ↗</a>`;
+    const gr=gmRoute(c.stops.filter(s=>s[2]).map(s=>[s[2],s[3]]));
+    if(gr) maps+=`<a class="btn" style="margin-top:12px" href="${gr}" target="_blank" rel="noopener">구글맵에서 하루 동선 전체 보기 ↗</a><div class="small" style="margin-top:6px">구글맵은 여러 곳을 잇는 대중교통 길찾기를 지원하지 않아요. 이동할 땐 아래 각 구간의 <b>길찾기</b>를 누르면 지하철·도보 경로가 나와요.</div>`;
   }
   $("#dayBody").innerHTML=`<div class="course"><div class="c-head"><h2>${c.t}</h2><p class="sec-sub">${c.intro}</p></div><div class="c-map">${maps}</div>
-    <div class="card c-stops"><div class="stops">${c.stops.map((s,i)=>`<div class="stop"><span class="n">${i+1}</span><span class="t" style="margin:0 6px 0 0">${s[0]}</span><b>${esc(s[1])}</b><p>${esc(s[4]).replace(/&lt;(\/?)b&gt;/g,"<$1b>")}</p></div>${c.moves[i]?`<div class="move">↓ ${c.moves[i]}</div>`:""}`).join("")}</div></div></div>`;
+    <div class="card c-stops"><div class="stops">${c.stops.map((s,i)=>`<div class="stop"><span class="n">${i+1}</span><span class="t" style="margin:0 6px 0 0">${s[0]}</span><b>${esc(s[1])}</b><p>${esc(s[4]).replace(/&lt;(\/?)b&gt;/g,"<$1b>")}</p></div>${c.moves[i]?`<div class="move">↓ ${c.moves[i]}${legLink(c,i)}</div>`:""}`).join("")}</div></div></div>`;
 }
 
 /* ---------- 준비 체크 ---------- */
