@@ -264,7 +264,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:13px;color
     <a class="tile" href="#plan"><div class="ic">🎄</div><b>우리 일정</b><span>12/21–12/25 날짜별 동선</span></a>
     <a class="tile" href="#prep"><div class="ic">✅</div><b>준비</b><span>알아둘 것·해야 할 것</span></a>
     <a class="tile" href="#courses"><div class="ic">🗺️</div><b>추천 코스</b><span>지역별 하루 동선과 지도</span></a>
-    <a class="tile" href="#shopping"><div class="ic">🛍️</div><b>쇼핑 리스트</b><span>매장별 인기 품목, 일본어 이름</span></a>
+    <a class="tile" href="#shopping"><div class="ic">🛍️</div><b>쇼핑 리스트</b><span>브랜드 매장 위치 · 살 것 체크</span></a>
     <a class="tile" href="#coupons"><div class="ic">🎟️</div><b>할인 쿠폰</b><span>돈키호테·마츠키요·빅카메라</span></a>
     <a class="tile" href="#taxfree"><div class="ic">🧾</div><b>면세 (리펀드)</b><span>11월부터 바뀐 환급 절차</span></a>
     <a class="tile" href="#airport"><div class="ic">✈️</div><b>공항 가는 법</b><span>간사이공항 교통편 요금·막차</span></a>
@@ -349,7 +349,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:13px;color
       <tr><td style="width:32%;padding:6px 8px 6px 0;vertical-align:top"><b>🍱 장어덮밥</b></td><td style="padding:6px 0"><b>Day 5 점심</b> · <b>우나기노 나루세 요쓰바시점</b>, 가성비 우나주 1,600~2,600엔대, 점심 11~15시</td></tr>
       <tr><td style="width:32%;padding:6px 8px 6px 0;vertical-align:top"><b>🍲 우동</b></td><td style="padding:6px 0"><b>Day 1 저녁</b>이나 <b>Day 5 점심</b>에 바꿔 넣기 · 도톤보리 <b>이마이(今井)</b>, 1946년부터 한 키츠네 우동 노포, 11~22시, <b>수요일 휴무</b></td></tr>
       <tr><td style="width:32%;padding:6px 8px 6px 0;vertical-align:top"><b>🥟 551 부타만</b></td><td style="padding:6px 0"><b>Day 5</b> · 숙소 가는 길 난바 본점에서 포장</td></tr>
-      <tr><td style="width:32%;padding:6px 8px 6px 0;vertical-align:top"><b>🏪 편의점 간식</b></td><td style="padding:6px 0"><b>매일 아침·밤</b> · 숙소에 식사가 없어서 아침은 편의점으로. 추천 품목은 <a href="#shopping">쇼핑 리스트</a> 편의점 탭</td></tr>
+      <tr><td style="width:32%;padding:6px 8px 6px 0;vertical-align:top"><b>🏪 편의점 간식</b></td><td style="padding:6px 0"><b>매일 아침·밤</b> · 숙소에 식사가 없어서 아침은 편의점으로</td></tr>
     </tbody></table>
     <p class="small" style="margin-top:6px">영업시간은 바뀔 수 있어요. 가기 전에 구글맵에서 한 번 확인</p>
   </div>
@@ -671,19 +671,9 @@ function renderCourses(){
 /* ---------- 쇼핑 ---------- */
 const STORES=[["세븐일레븐","🏪"],["로손","🏪"],["패밀리마트","🏪"],["편의점 공통","🏪","세븐·로손·패밀리마트 어디서나"],["돈키호테·마트","🛒"],["드럭스토어","💊","돈키호테에도 많아요 · 쿠폰 메뉴 참고"],["KALDI","☕"],["기념품 과자","🎁","공항·역 기념품점"]];
 const ITEMS=[
- ["세븐일레븐","","금빛 식빵","金の食パン"],["세븐일레븐","","계란 샌드위치","たまごサンド"],["세븐일레븐","","멜론빵","メロンパン"],["세븐일레븐","","세븐카페 라떼","セブンカフェ カフェラテ"],
- ["로손","","프리미엄 롤케이크","プレミアムロールケーキ"],["로손","","바스치 (바스크 치즈케이크)","バスチー"],["로손","","카라아게쿤","からあげクン"],["로손","","모찌뿌요","もちぷよ"],
- ["패밀리마트","","파미치키","ファミチキ"],["패밀리마트","","숯불 야키토리","炭火焼きとり"],
- ["편의점 공통","","호로요이","ほろよい"],["편의점 공통","","쟈가리코","じゃがりこ"],["편의점 공통","","킷캣 말차","キットカット 抹茶"],["편의점 공통","","하이츄","ハイチュウ"],["편의점 공통","","푸칭 푸딩","プッチンプリン"],["편의점 공통","","컵누들","カップヌードル"],
- ["돈키호테·마트","","곤약젤리","蒟蒻畑"],["돈키호테·마트","","먹는 라유","辛そうで辛くない少し辛いラー油"],["돈키호테·마트","","큐피 마요네즈","キユーピー マヨネーズ"],["돈키호테·마트","","바몬드 카레","バーモントカレー"],["돈키호테·마트","","휴족시간","休足時間"],["돈키호테·마트","","메구리즘 온열 안대","めぐりズム 蒸気でホットアイマスク"],
- ["드럭스토어","스킨케어","하다라보 고쿠쥰 로션","肌ラボ 極潤 ヒアルロン液"],["드럭스토어","스킨케어","비오레 UV 아쿠아리치","ビオレUV アクアリッチ"],["드럭스토어","스킨케어","아넷사 선크림","アネッサ パーフェクトUV"],["드럭스토어","스킨케어","멜라노CC 미용액","メラノCC 薬用しみ集中対策美容液"],["드럭스토어","스킨케어","센카 퍼펙트휩","パーフェクトホイップ"],["드럭스토어","스킨케어","큐렐 크림","キュレル クリーム"],
- ["드럭스토어","메이크업","캔메이크 마시멜로 피니시 파우더","キャンメイク マシュマロフィニッシュパウダー"],["드럭스토어","메이크업","캔메이크 크리미터치 라이너","キャンメイク クリーミータッチライナー"],["드럭스토어","메이크업","세잔느 펄 글로우 하이라이트","セザンヌ パールグロウハイライト"],["드럭스토어","메이크업","키스미 히로인메이크 마스카라","ヒロインメイク マスカラ"],["드럭스토어","메이크업","오페라 립 틴트","オペラ リップティント"],
- ["드럭스토어","의약품·건강","로이히츠보코 (동전파스)","ロイヒつぼ膏"],["드럭스토어","의약품·건강","사론파스","サロンパス"],["드럭스토어","의약품·건강","이브 퀵 두통약","イブクイック頭痛薬"],["드럭스토어","의약품·건강","카베진 위장약","キャベジンコーワα"],["드럭스토어","의약품·건강","오타이산 소화제","太田胃散"],["드럭스토어","의약품·건강","산테 FX 안약","サンテFXネオ"],
- ["KALDI","","판다 행인두부","パンダ杏仁豆腐"],["KALDI","","마일드 칼디 원두","マイルドカルディ"],
- ["기념품 과자","","로이스 생초콜릿","ロイズ 生チョコレート"],["기념품 과자","","시로이코이비토","白い恋人"],["기념품 과자","","도쿄 바나나","東京ばな奈"],["기념품 과자","","리쿠로 오지상 치즈케이크","りくろーおじさんのチーズケーキ"],["기념품 과자","","551 호라이 부타만","551蓬莱 豚まん"]
 ];
-let checked={}; try{checked=JSON.parse(localStorage.getItem("osaka-guide-checks")||"{}")}catch(e){}
-const saveChecks=()=>{try{localStorage.setItem("osaka-guide-checks",JSON.stringify(checked))}catch(e){}};
+let checked={}; try{checked=JSON.parse(localStorage.getItem("osaka-guide-checks2")||"{}")}catch(e){}
+const saveChecks=()=>{try{localStorage.setItem("osaka-guide-checks2",JSON.stringify(checked))}catch(e){}};
 function renderShop(){
   const q=($("#shopQ").value||"").trim().toLowerCase();
   let html="";
@@ -697,7 +687,7 @@ function renderShop(){
     const done=its.filter(({i})=>checked[i]).length;
     html+=`<div class="store sec" style="margin-top:22px"><div class="store-h"><span class="e">${e}</span><b>${k}</b><small>${done}/${its.length}${d?` · ${d}`:""}</small></div><div class="items">${body}</div></div>`;
   });
-  $("#shopBody").innerHTML=html||`<p class="small">검색 결과가 없어요.</p>`;
+  $("#shopBody").innerHTML=html||(ITEMS.length?`<p class="small">검색 결과가 없어요.</p>`:`<div class="card" style="margin-top:16px;text-align:center"><p class="small">아직 비어 있어요. 사고 싶은 걸 알려주면 여기에 넣어둘게요.</p></div>`);
 }
 function showText(ja,ko,ask,askKo){ $("#showJa").textContent=ja; $("#showKo").textContent=ko; $("#showAsk").textContent=ask; $("#showAskKo").textContent=askKo; $("#show").classList.add("on"); }
 function showJa(i){ showText(ITEMS[i][3],ITEMS[i][2],"これはありますか？","이거 있나요?"); }
