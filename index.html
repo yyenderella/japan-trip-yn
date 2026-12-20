@@ -116,12 +116,21 @@ ul.dots{padding-left:20px} ul.dots li{margin:5px 0}
 .stop{position:relative;margin-bottom:14px}
 .stop .n{position:absolute;left:-30px;top:2px;width:24px;height:24px;border-radius:50%;background:var(--indigo);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center}
 .stop b{font-size:16px}
+.stop p .arrlink{display:inline-block;margin-top:4px;font-weight:700;color:var(--red)}
 .stop p b{font-size:inherit}
 .stop .t{font-size:13px;color:var(--red);font-weight:700;margin-left:6px}
 .stop p{font-size:14px;color:var(--muted)}
 .move{font-size:12.5px;color:var(--muted);margin:-6px 0 12px;padding-left:2px}
 
 /* steps / tables */
+.sign{display:inline-block;background:#1f2a44;color:#fff;border-radius:6px;padding:1px 7px;margin:0 2px;font-size:13px;font-weight:700;letter-spacing:.02em;white-space:nowrap}
+.sign.red{background:#c0392b}.sign.brown{background:#8b5a2b}
+.bigstep{border-left:4px solid var(--red);padding:2px 0 2px 14px;margin:0 0 18px}
+.bigstep h3{margin:0 0 6px}.bigstep .when{font-size:12px;opacity:.6;margin-bottom:6px}
+.bigstep ul{margin:6px 0 0}
+.tipbox{background:var(--soft);border-radius:12px;padding:10px 12px;margin-top:8px;font-size:14px}
+.say{display:block;background:var(--soft);border-radius:12px;padding:10px 12px;margin:8px 0;cursor:pointer}
+.say .ja{font-size:16px;font-weight:700;color:var(--indigo)}.say .ko{font-size:13px;opacity:.7}
 .step{display:flex;gap:12px;background:var(--soft);border-radius:12px;padding:12px 14px;margin-bottom:8px}
 .step .n{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;font-size:13px;font-weight:700}
 table.t{width:100%;border-collapse:collapse;font-size:14.5px}
@@ -512,6 +521,98 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:13px;color
 </section>
 
 <!-- ================= 공항 ================= -->
+<section class="page" id="p-arrive">
+  <div class="kicker">ARRIVAL</div>
+  <h1>공항 → 숙소 가는 길</h1>
+  <p class="lead">12/21 저녁, 간사이공항에서 호텔까지 이것만 따라가면 돼요. 전부 합쳐 <b>약 1시간</b>, 1인 <b>약 1,160엔</b>이에요.</p>
+
+  <div class="card sec"><h3>🗺️ 한눈에 보기</h3>
+    <div class="step"><span class="n">1</span><div>입국 심사 · 짐 찾기 · 세관 <span class="small">(약 1시간)</span></div></div>
+    <div class="step"><span class="n">2</span><div>1층 편의점에서 <b>스이카 충전</b></div></div>
+    <div class="step"><span class="n">3</span><div>2층 → 간사이공항역 <span class="sign red">南海 난카이</span> 개찰구</div></div>
+    <div class="step"><span class="n">4</span><div><span class="sign">空港急行</span> 타고 <b>텐가차야</b>에서 내리기 <span class="small">(약 40분)</span></div></div>
+    <div class="step"><span class="n">5</span><div>지하철 <span class="sign brown">堺筋線 사카이스지선</span>으로 갈아타 <b>2정거장</b> → 에비스초</div></div>
+    <div class="step"><span class="n">6</span><div><b>1-B 출구</b> → 걸어서 2분 → 호텔 🏨</div></div>
+  </div>
+
+  <div class="card sec">
+    <div class="bigstep"><div class="when">STEP 1 · 비행기에서 내리면</div><h3>✈️ 입국 심사 → 짐 찾기 → 세관</h3>
+      <ul class="dots">
+        <li><span class="sign">到着 Arrivals</span>, <span class="sign">入国審査</span> 표지를 따라가면 돼요. 사람들 따라가도 OK</li>
+        <li>입국 심사는 <b>외국인(Foreign Passports)</b> 줄에 서요</li>
+        <li><b>Visit Japan Web QR</b>을 미리 캡처해 두면 심사·세관이 빨라요. 둘 다 각자 폰에 띄워 두세요</li>
+        <li>짐은 전광판에서 <b>LJ367</b> 번호가 적힌 컨베이어 벨트에서 찾아요</li>
+        <li>세관 전자게이트에서 여권 + QR 찍고 나오면 <b>1층 도착 로비</b>예요</li>
+      </ul></div>
+
+    <div class="bigstep"><div class="when">STEP 2 · 도착 로비에서</div><h3>💴 편의점에서 스이카 충전</h3>
+      <ul class="dots">
+        <li>도착 로비(1층) 편의점 계산대에 가서 아래 문장을 보여주세요 (눌러서 크게 보기)</li>
+      </ul>
+      <span class="say" onclick="showText('Suicaのチャージをお願いします。','스이카 충전 부탁드려요.','3,000円 おねがいします。','3,000엔 충전해 주세요.')"><span class="ja">スイカ チャージ おねがいします</span><br><span class="ko">스이카 챠-지 오네가이시마스 · 스이카 충전해 주세요</span></span>
+      <ul class="dots">
+        <li><b>현금만</b> 돼요. 1,000엔 단위로 내고, 점원이 가리키는 리더기에 <b>아이폰을 올려둔 채</b> 기다려요 (삐 소리 날 때까지)</li>
+        <li>인당 <b>3,000엔</b>이면 첫날~이틀은 충분해요. 모자라면 편의점 어디서든 또 충전돼요</li>
+        <li>계산대가 붐비면 <b>세븐뱅크 ATM</b>(한국어 메뉴)에서도 충전돼요</li>
+        <li>지갑 앱에서 스이카를 눌러 <b>잔액이 늘었는지</b> 꼭 확인!</li>
+      </ul></div>
+
+    <div class="bigstep"><div class="when">STEP 3 · 역으로 이동</div><h3>🚉 2층 → 간사이공항역 → 난카이 개찰구</h3>
+      <ul class="dots">
+        <li>에스컬레이터로 <b>2층</b>에 올라가 <span class="sign">鉄道 Railways</span> 표지를 따라 연결다리를 건너요 (5분)</li>
+        <li>역 앞에 개찰구가 두 군데 있어요. <b>파란색 = JR</b>, <b>빨간색 = 난카이</b>예요. 우리는 <span class="sign red">南海 NANKAI</span></li>
+        <li>표 살 필요 없어요. 개찰구에 <b>아이폰을 대면</b> 끝 (화면 안 켜도 돼요)</li>
+      </ul>
+      <div class="tipbox">⚠️ <b>라피트(rapi:t)</b>라고 적힌 파란 로봇 같은 특급은 <b>타지 마세요.</b> 특급권이 따로 필요해서 스이카만으론 못 타요.</div></div>
+
+    <div class="bigstep"><div class="when">STEP 4 · 난카이선 약 40분</div><h3>🚃 <span class="sign">空港急行</span> 타고 텐가차야(天下茶屋)에서 내리기</h3>
+      <ul class="dots">
+        <li>전광판에서 <span class="sign">空港急行 なんば</span> (공항급행 난바행)을 찾아 타요. <span class="sign">普通</span>(완행)도 가지만 더 느려요</li>
+        <li>간사이공항역이 종점이라 <b>방향 헷갈릴 일 없어요.</b> 모든 열차가 오사카 쪽으로 가요</li>
+        <li>짐은 문 옆이나 다리 사이에. 차 안에서는 <b>통화 X, 조용히</b>가 매너예요</li>
+        <li>안내 방송·화면에 <span class="sign">天下茶屋 Tengachaya</span>가 나오면 내려요. <b>난바 바로 전 역</b>이에요</li>
+        <li>내려서 <b>난카이 개찰구에서 한 번 찍고 나가요</b> (회사가 달라서 여기서 요금 정산돼요)</li>
+      </ul></div>
+
+    <div class="bigstep"><div class="when">STEP 5 · 지하철 2정거장</div><h3>🚇 사카이스지선 → 에비스초(恵美須町)</h3>
+      <ul class="dots">
+        <li>개찰구 나와서 <span class="sign brown">Subway 堺筋線 Sakaisuji Line</span> 갈색 표지를 따라 지하로 내려가요</li>
+        <li>지하철 개찰구에 <b>아이폰 다시 찍고</b> 들어가요</li>
+        <li>텐가차야가 <b>종점</b>이라 여기서도 방향 걱정 없어요. 오는 열차 아무거나 타면 돼요</li>
+        <li>텐가차야 → 도부쓰엔마에(動物園前) → <b>에비스초(恵美須町)</b>에서 내려요</li>
+      </ul></div>
+
+    <div class="bigstep" style="margin-bottom:0"><div class="when">STEP 6 · 마지막!</div><h3>🏨 1-B 출구 → 호텔</h3>
+      <ul class="dots">
+        <li>노란 표지판에서 <span class="sign">出口 1-B</span>를 찾아 나가요</li>
+        <li>캐리어가 무거우면 <span class="sign">エレベーター</span>(엘리베이터) 표지를 찾아요</li>
+        <li>밖으로 나와 <b>걸어서 약 2분</b>. 아래 버튼으로 구글맵 도보 길찾기를 켜세요</li>
+        <li>도착하면 <a href="#plan">일정 탭</a>의 숙소 카드에 저장해 둔 체크인 정보로 들어가요</li>
+      </ul>
+      <div class="row" style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+        <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=34.6579,135.5056&travelmode=walking" target="_blank" rel="noopener">🚶 호텔까지 도보 길찾기 ↗</a>
+        <a class="btn ghost" href="https://www.google.com/maps/dir/?api=1&origin=Kansai+International+Airport&destination=34.6579,135.5056&travelmode=transit" target="_blank" rel="noopener">공항→호텔 전체 경로 ↗</a>
+      </div></div>
+  </div>
+
+  <div class="card sec"><h3>🆘 이럴 땐 이렇게</h3><ul class="dots">
+    <li><b>개찰구에서 삐- 하고 안 열려요</b> → 잔액 부족일 수 있어요. 개찰구 옆 <span class="sign">精算機 のりこし精算</span> 기계에 아이폰을 올리고 현금으로 모자란 만큼 넣으면 돼요</li>
+    <li><b>잘못 탔어요 / 지나쳤어요</b> → 다음 역에서 내려 반대편 열차로. 개찰구 밖으로 나가지만 않으면 요금 문제 없어요</li>
+    <li><b>길을 모르겠어요</b> → 역무원에게 아래 문장 보여주기</li>
+  </ul>
+    <span class="say" onclick="showText('恵美須町駅に行きたいです。','에비스초역에 가고 싶어요.','どの電車に乗ればいいですか？','어느 열차를 타면 되나요?')"><span class="ja">えびすちょう えきに いきたいです</span><br><span class="ko">에비스초 에키니 이키타이데스 · 에비스초역에 가고 싶어요</span></span>
+    <ul class="dots"><li><b>너무 지쳤어요</b> → 난바나 텐가차야에서 택시 타기 (호텔까지 약 1,000~1,500엔). 기사님께 일정 탭 숙소 카드의 <b>일본어 주소를 눌러</b> 보여주세요</li></ul>
+  </div>
+
+  <div class="card sec"><h3>🇯🇵 처음이라면 알아두면 좋은 것</h3><ul class="dots">
+    <li><b>에스컬레이터는 오른쪽에 서요</b> (오사카만 그래요. 도쿄는 왼쪽)</li>
+    <li>스이카는 <b>각자 폰으로</b>. 한 폰으로 두 명 못 타요</li>
+    <li>교통 앱 대신 <b>구글맵 대중교통 길찾기</b>가 제일 정확해요. 몇 번 승강장인지도 나와요</li>
+    <li>역 안 화장실은 개찰구 안팎에 다 있고 무료·깨끗해요</li>
+    <li>공항 와이파이(Free Wi-Fi)는 이름 고르고 동의만 하면 돼요</li>
+  </ul></div>
+</section>
+
 <section class="page" id="p-airport">
   <div class="kicker">AIRPORT</div>
   <h1>간사이공항 가는 법</h1>
@@ -671,7 +772,7 @@ function renderCourses(){
   const gm=gmRoute(c.stops.filter(s=>s[1]).map(s=>[s[1],s[2]]));
   $("#courseBody").innerHTML=`<div class="course">
     <div class="c-head"><h2>${c.name}</h2><p class="sec-sub">${c.intro}</p></div><div class="c-map">${maps}<a class="btn" style="margin-top:12px" href="${gm}" target="_blank" rel="noopener">구글맵에서 이 동선 보기 ↗</a></div>
-    <div class="card c-stops"><div class="stops">${c.stops.map((s,i)=>`<div class="stop"><span class="n">${i+1}</span><b>${esc(s[0])}</b>${s[3]!=="—"?`<span class="t">${s[3]}</span>`:""}<p>${esc(s[4]).replace(/&lt;(\/?)b&gt;/g,"<$1b>")}</p></div>${c.moves[i]?`<div class="move">↓ ${c.moves[i]}${courseLeg(c,i)}</div>`:""}`).join("")}</div></div>
+    <div class="card c-stops"><div class="stops">${c.stops.map((s,i)=>`<div class="stop"><span class="n">${i+1}</span><b>${esc(s[0])}</b>${s[3]!=="—"?`<span class="t">${s[3]}</span>`:""}<p>${esc(s[4]).replace(/&lt;(\/?)b&gt;/g,"<$1b>").replace("[[arrive]]",`<a href="#arrive" class="arrlink">👉 처음이라면: 단계별 가는 길</a>`)}</p></div>${c.moves[i]?`<div class="move">↓ ${c.moves[i]}${courseLeg(c,i)}</div>`:""}`).join("")}</div></div>
   </div>`;
 }
 
@@ -756,7 +857,7 @@ const DAYS=[
    ["12:10쯤","인천공항 제2터미널 도착",0,0,"제1터미널 다음에 내려요. 진에어 카운터에서 짐 부치기 → 출국 심사 · 보조배터리는 기내 가방에"],
    ["15:05","진에어 LJ367 출발",0,0,"탑승은 보통 출발 30~40분 전에 시작해요"],
    ["16:50","간사이공항 제1터미널 도착",34.4320,135.2304,"입국 심사·짐 찾기에 1시간쯤 잡아요"],
-   ["17:50","난카이선으로 덴가차야 → 사카이스지선 에비스초",0,0,"호텔 추천 경로, 약 48분 · 1,160엔. 에비스초역 1-B 출구에서 걸어서 2분"],
+   ["17:50","난카이선으로 덴가차야 → 사카이스지선 에비스초",0,0,"호텔 추천 경로, 약 48분 · 1,160엔. 에비스초역 1-B 출구에서 걸어서 2분 [[arrive]]"],
    ["18:45","숙소 체크인 (레갈리에 닛폰바시 사우스)",34.6579,135.5056,"셀프 체크인 (전날 받은 비밀번호), 짐 두고 바로 출발"],
    ["19:15","도톤보리 저녁 · 오코노미야키 & 타코야키",34.6687,135.5025,"오코노미야키는 <b>미즈노(美津の)</b>, 11~22시(LO 21시), 줄 서는 노포라 일찍. 타코야키는 걸으면서 길거리에서"],
    ["20:00","유니클로 + GU 신사이바시스지점",34.6713,135.5016,"<b>21시에 닫아요.</b> 한 건물에 유니클로(1~2층)·GU(3~4층), 계산은 따로. 시간 부족하면 마지막 날 오전에 다시 와도 돼요"],
@@ -822,13 +923,13 @@ function renderPlan(){
     if(gr) maps+=`<a class="btn" style="margin-top:12px" href="${gr}" target="_blank" rel="noopener">구글맵에서 하루 동선 전체 보기 ↗</a><div class="small" style="margin-top:6px">구글맵은 여러 곳을 잇는 대중교통 길찾기를 지원하지 않아요. 이동할 땐 아래 각 구간의 <b>길찾기</b>를 누르면 지하철·도보 경로가 나와요.</div>`;
   }
   $("#dayBody").innerHTML=`<div class="course"><div class="c-head"><h2>${c.t}</h2><p class="sec-sub">${c.intro}</p></div><div class="c-map">${maps}</div>
-    <div class="card c-stops"><div class="stops">${c.stops.map((s,i)=>`<div class="stop"><span class="n">${i+1}</span><span class="t" style="margin:0 6px 0 0">${s[0]}</span><b>${esc(s[1])}</b><p>${esc(s[4]).replace(/&lt;(\/?)b&gt;/g,"<$1b>")}</p></div>${c.moves[i]?`<div class="move">↓ ${c.moves[i]}${legLink(c,i)}</div>`:""}`).join("")}</div></div></div>`;
+    <div class="card c-stops"><div class="stops">${c.stops.map((s,i)=>`<div class="stop"><span class="n">${i+1}</span><span class="t" style="margin:0 6px 0 0">${s[0]}</span><b>${esc(s[1])}</b><p>${esc(s[4]).replace(/&lt;(\/?)b&gt;/g,"<$1b>").replace("[[arrive]]",`<a href="#arrive" class="arrlink">👉 처음이라면: 단계별 가는 길</a>`)}</p></div>${c.moves[i]?`<div class="move">↓ ${c.moves[i]}${legLink(c,i)}</div>`:""}`).join("")}</div></div></div>`;
 }
 
 /* ---------- 준비 체크 ---------- */
 const TODO=[
  ["지금 바로",["호텔 사전 등록 (호텔 메일 속 링크)","USJ 스튜디오 패스 12/23(수) 날짜 지정 구매","닌텐도 월드 확약권 포함 익스프레스 패스 검토 (꼭 가고 싶다면)","12/24 20:30 야키니쿠 오키니 료타로 예약 (AutoReserve에서 'Yakiniku Ookini Ryotaro' 검색, 2명)","여행자보험 가입 (완료 · AXA)","여권 유효기간 확인"]],
- ["2주 전 (~12/7)",["공항↔숙소 경로 확인 (난카이선 덴가차야 환승 → 사카이스지선 에비스초, 교통카드로 탑승)","eSIM·로밍·포켓와이파이 중 하나 준비","해외결제 수수료 낮은 카드(트래블카드) 준비","아이폰이면 지갑 앱에 ICOCA 추가 / 아니면 현지에서 카드 구매"]],
+ ["2주 전 (~12/7)",["공항↔숙소 경로 확인 (난카이선 덴가차야 환승 → 사카이스지선 에비스초, 교통카드로 탑승)","eSIM·로밍·포켓와이파이 중 하나 준비","해외결제 수수료 낮은 카드(트래블카드) 준비","아이폰이면 지갑 앱에 Suica 추가 (각자 폰에) / 아니면 현지에서 카드 구매"]],
  ["1주 전 (~12/14)",["Visit Japan Web 등록 → 입국·세관 QR 캡처 (공식 사이트 vjw.digital.go.jp, 무료)","USJ 공식 앱 설치 + 티켓 등록","구글맵 오프라인 지도·즐겨찾기 저장","엔화 현금 조금 환전 (시장·작은 가게용)"]],
  ["🖨️ 출력해서 챙기기",["전자항공권 (트립닷컴 여정표)","호텔 예약 바우처 (트립닷컴)","여행자보험 증서 2장 (2명 각각)","여권 사본 2장"]],
  ["✈️ 항공 체크인",["여권 정보 미리 입력 (진에어 예약 페이지 › 여권 정보, 2명 각각)","가는 편 LJ367 온라인 체크인 (12/20 15:05부터)","오는 편 LJ368 온라인 체크인 (12/24 17:50부터)"]],
@@ -888,8 +989,8 @@ function renderMust(){const el=document.getElementById("mustList"); if(!el) retu
   el.innerHTML=MUST.map(([n,d])=>`<button onclick="curDay=${d};location.hash='plan';renderPlan()"><b>${n}</b><span>Day ${d+1}</span></button>`).join("")+`<div class="small" style="width:100%;margin-top:4px">누르면 그날 일정으로 가요 · 돈키호테는 Day 1 밤에도 들러요</div>`;}
 
 /* ---------- 라우팅 ---------- */
-const PAGES=["home","plan","prep","courses","shopping","coupons","taxfree","airport","usj"];
-const GROUPS={plan:[["plan","날짜별 일정"],["courses","추천 코스"],["usj","USJ"],["airport","공항 교통"]],shopping:[["shopping","살 것"],["coupons","할인 쿠폰"],["taxfree","면세"]]};
+const PAGES=["home","plan","arrive","prep","courses","shopping","coupons","taxfree","airport","usj"];
+const GROUPS={plan:[["plan","날짜별 일정"],["arrive","공항→숙소"],["courses","추천 코스"],["usj","USJ"],["airport","공항 교통표"]],shopping:[["shopping","살 것"],["coupons","할인 쿠폰"],["taxfree","면세"]]};
 const PARENT={};Object.entries(GROUPS).forEach(([g,l])=>l.forEach(([k])=>PARENT[k]=g));
 Object.values(GROUPS).forEach(l=>l.forEach(([k])=>{const sec=document.getElementById("p-"+k);const d=document.createElement("div");d.className="subtabs";d.innerHTML=l.map(([x,n])=>`<a href="#${x}" class="${x===k?"on":""}">${n}</a>`).join("");sec.prepend(d);}));
 function setNavH(){document.documentElement.style.setProperty("--navh",document.querySelector(".top").offsetHeight+"px");}
