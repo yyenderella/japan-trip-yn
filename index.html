@@ -312,6 +312,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:13px;color
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px">
       <a class="btn" href="https://www.google.com/maps/search/?api=1&query=HOTEL+LEGALIE+Osaka+Nipponbashi+South" target="_blank" rel="noopener">구글맵 ↗</a><a class="btn ghost" href="https://mail.naver.com/" target="_blank" rel="noopener">✉️ 호텔 메일 보기 (네이버)</a>
     </div>
+    <div id="stayBox" style="margin-top:12px;background:var(--soft);border-radius:12px;padding:12px 14px;font-size:14.5px"></div>
     <details class="hotel-sec"><summary>📍 위치</summary><ul class="dots">
       <li><b>에비스초역</b>(사카이스지선) <b>1-B 출구</b>에서 걸어서 2분</li>
       <li>바로 옆에 세븐일레븐 (24시간, ATM 있음)</li></ul></details>
@@ -320,7 +321,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:13px;color
       <li>걸어서 3분 → 사카이스지선 덴가차야역 → <b>에비스초역</b> (4분)</li>
       <li>1-B 출구로 나와서 걸어서 2분</li></ul></details>
     <details class="hotel-sec"><summary>🔑 체크인 (16시부터 · 셀프)</summary><ul class="dots">
-      <li><span class="em">출입 비밀번호는 체크인 전날(12/20) 메일로 와요</span></li>
+      <li>비밀번호·예약번호·방 번호는 위 <b>🔐 우리 체크인 정보</b> 칸에 있어요</li>
       <li>건물 입구 오른쪽 하얀 패널에 비밀번호 → 자동문 열림 → 엘리베이터로 방 층</li>
       <li>방문 키패드: 주황색 테두리를 <b>두 번 터치</b> → 비밀번호 → 빨간 테두리 버튼</li>
       <li>입구는 <b>#</b>, 방은 <b>잠금 해제 버튼</b>으로 열어요 · 문을 닫으면 자동 잠김</li>
@@ -338,7 +339,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:13px;color
     <details class="hotel-sec"><summary>🍜 호텔 추천 근처</summary><ul class="dots">
       <li><b>다이헤이노유 난바점</b> (대형 목욕탕) · 8시~새벽 1시, 쉬는 날 불규칙</li>
       <li><b>다이세이</b> (오코노미야키) · 11:45~14:00, 17:30~21:00, 토·일 휴무</li></ul></details>
-    <p class="small" style="margin-top:8px">호텔 전화 +81 50-5574-5175 · 메일 legalie@unito.me · <b>현금 결제 불가</b>(카드만) · 와이파이 비밀번호와 예약 번호는 호텔 메일·트립닷컴 바우처에서 확인하세요</p>
+    <p class="small" style="margin-top:8px">호텔 전화 +81 50-5574-5175 · 메일 legalie@unito.me · <b>현금 결제 불가</b>(카드만) · 체크인 정보는 이 폰에만 저장돼요</p>
   </div>
   <div class="card sec" style="margin-top:14px">
     <div class="kicker">먹킷리스트 · 언제 어디서 먹을까</div>
@@ -842,6 +843,26 @@ function renderPrep(){
 
 
 /* ---------- 항공 예약번호: 이 기기에만 저장 ---------- */
+
+const STAY_KEY="osaka-guide-stay";
+const STAY_F=[["room","방 번호"],["door","출입 비밀번호"],["resv","태블릿 예약번호"],["wifi","Wi-Fi ID"],["wpw","Wi-Fi 비밀번호"]];
+function getStay(){try{return JSON.parse(localStorage.getItem(STAY_KEY)||"null")}catch(e){return null}}
+function setStay(o){try{localStorage.setItem(STAY_KEY,JSON.stringify(o))}catch(e){}}
+function importStayFromHash(){const h=location.hash||"";if(!h.startsWith("#stay="))return false;
+  try{const b=h.slice(6).replace(/-/g,"+").replace(/_/g,"/");const o=JSON.parse(decodeURIComponent(escape(atob(b))));setStay(o);}catch(e){}
+  history.replaceState(null,"",location.pathname+"#plan");return true;}
+function renderStay(){const el=document.getElementById("stayBox");if(!el)return;const o=getStay();
+  if(o&&o.door){const row=(k,n,big)=>o[k]?`<div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px dashed var(--line)"><span style="flex:none;width:88px;color:var(--muted);font-size:13px">${n}</span><b style="flex:1;font-family:var(--title);${big?"font-size:18px;letter-spacing:.04em;color:var(--indigo)":""};word-break:break-all">${esc(o[k])}</b><button class="btn ghost sm" onclick="copyTxt(this,'${k}')">복사</button></div>`:"";
+    el.innerHTML=`<div style="font-family:var(--title);font-weight:700;margin-bottom:4px">🔐 우리 체크인 정보</div>
+     ${row("room","방 번호",1)}${row("door","출입 비밀번호",1)}${row("resv","태블릿 예약번호",1)}${row("wifi","Wi-Fi ID")}${row("wpw","Wi-Fi 비밀번호")}
+     <ol class="small" style="margin:8px 0 0 18px;line-height:1.7"><li>건물 입구: <b>${esc(o.door)}#</b></li><li>로비 태블릿에 예약번호 입력</li><li>방 문: <b>${esc(o.door)}</b> → <b>잠금 해제(🔓) 버튼</b></li><li>태블릿이 안 되면 방에 들어간 뒤 호텔에 메시지</li></ol>
+     <div class="small" style="margin-top:6px">이 폰에만 저장돼요 (사이트엔 안 올라가요) · <button class="small" style="text-decoration:underline" onclick="editStay()">수정</button></div>`;}
+  else{el.innerHTML=`<div style="font-family:var(--title);font-weight:700;margin-bottom:6px">🔐 우리 체크인 정보</div><form onsubmit="event.preventDefault();saveStay()">${STAY_F.map(([k,n])=>`<label style="display:flex;align-items:center;gap:8px;margin:5px 0"><span style="flex:none;width:110px">${n}</span><input id="st_${k}" value="${esc((o&&o[k])||"")}" style="flex:1;min-width:0;border:1px solid var(--line);border-radius:9px;padding:7px 9px;font:inherit;background:#fff"></label>`).join("")}<button class="btn sm" style="margin-top:6px">저장</button></form><div class="small" style="margin-top:4px">호텔 메일 내용을 넣으면 이 폰에만 저장돼요</div>`;}}
+function saveStay(){const o={};STAY_F.forEach(([k])=>o[k]=(document.getElementById("st_"+k).value||"").trim());setStay(o);renderStay();}
+function editStay(){renderStayForm(getStay()||{});}
+function renderStayForm(o){const el=document.getElementById("stayBox");el.innerHTML=`<div style="font-family:var(--title);font-weight:700;margin-bottom:6px">🔐 우리 체크인 정보</div><form onsubmit="event.preventDefault();saveStay()">${STAY_F.map(([k,n])=>`<label style="display:flex;align-items:center;gap:8px;margin:5px 0"><span style="flex:none;width:110px">${n}</span><input id="st_${k}" value="${esc(o[k]||"")}" style="flex:1;min-width:0;border:1px solid var(--line);border-radius:9px;padding:7px 9px;font:inherit;background:#fff"></label>`).join("")}<button class="btn sm" style="margin-top:6px">저장</button></form>`;}
+async function copyTxt(b,k){const o=getStay()||{};try{await navigator.clipboard.writeText(o[k]||"");b.textContent="복사됨";}catch(e){b.textContent="길게 눌러 복사";}setTimeout(()=>b.textContent="복사",1500);}
+
 function getPnr(){try{return localStorage.getItem("osaka-guide-pnr")||""}catch(e){return ""}}
 function renderPnr(){
   const el=document.getElementById("pnrBox"); if(!el) return; const v=getPnr();
@@ -876,7 +897,7 @@ function route(){setNavH();
   window.scrollTo({top:0,behavior:"instant"});
 }
 window.addEventListener("hashchange",route);
-renderCourses(); renderShop(); renderPlan(); renderPrep(); renderPnr(); renderMust(); route();
+importStayFromHash(); renderStay(); renderCourses(); renderShop(); renderPlan(); renderPrep(); renderPnr(); renderMust(); route();
 if("serviceWorker" in navigator){ window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{})); }
 </script>
 </body>
